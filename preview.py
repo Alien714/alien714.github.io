@@ -20,7 +20,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         try:
-            body = page.read_bytes()
+            body = page.read_bytes().replace(b"<title>", b"<title>[Local] ", 1)
         except FileNotFoundError:
             self.send_error(404, "Missing local page for " + path)
             return
